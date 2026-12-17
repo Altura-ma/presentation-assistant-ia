@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Assistant de présentation</title></head>
+<body>
+  <header><h1>Assistant de présentation</h1><p>Présentation locale · PDF et commandes vocales</p></header>
+  <main>
+    <section class="toolbar">
+      <label class="file">Ouvrir un PDF <input id="file" type="file" accept="application/pdf"></label>
+      <button id="project">Ouvrir la projection</button>
+      <button id="mic">Activer le micro</button>
+      <label><input id="auto" type="checkbox" checked> Navigation vocale automatique</label>
+      <label><input id="follow" type="checkbox"> Suivre les mots du discours</label>
+    </section>
+    <section class="stage"><div id="slide"><canvas id="canvas"></canvas><div id="overlay" hidden></div></div><p id="empty">Exporte ta présentation Canva en PDF, puis ouvre-la ici.</p></section>
+    <section class="toolbar">
+      <button id="prev">← Précédente</button><strong id="counter">0 / 0</strong><button id="next">Suivante →</button>
+    </section>
+    <section class="panel">
+      <h2>Modifier la slide affichée</h2>
+      <form id="edit"><label>Texte à remplacer <input id="before" required></label><label>Nouveau texte <input id="after" required></label><button>Appliquer</button></form>
+      <p>La correction apparaît sur la projection. Elle reste dans cette session.</p>
+      <form id="addition"><label>Ajout visible <input id="extra" required></label><button>Afficher</button></form>
+      <button id="undo">Annuler la dernière modification</button>
+    </section>
+    <section class="panel"><h2>Écoute</h2><p id="status" role="status">Micro désactivé.</p><p id="transcript" aria-live="polite"></p><p>Dis « slide suivante », « slide précédente » ou « slide 5 ».</p></section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

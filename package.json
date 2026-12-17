@@ -1,0 +1,30 @@
+{
+  "name": "presentation-assistant-ia",
+  "version": "1.0.0",
+  "description": "Assistant qui suit une présentation à l’oral, change les diapositives au rythme du discours et modifie leur contenu pendant le direct.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Altura-ma/presentation-assistant-ia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Altura-ma/presentation-assistant-ia/issues"
+  },
+  "homepage": "https://github.com/Altura-ma/presentation-assistant-ia#readme",
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "vite": "^8.4.4"
+  },
+  "type": "module"
+}
