@@ -1,1 +1,18 @@
-# presentation-assistant-ia
+# Assistant de présentation IA
+
+Assistant qui suit une présentation à l’oral, change les diapositives au rythme du discours et aide à retrouver un point oublié ou à répondre à un chiffre contesté.
+
+**Statut** — Projet en cadrage. Les fonctionnalités décrites sont des objectifs du prototype.
+
+## Fonctionnement prévu
+
+1. **Avant** — Charger une présentation, le déroulé et les documents de référence.
+2. **Pendant** — Suivre le discours, avancer au bon moment et laisser l’orateur reprendre la main à tout instant.
+3. **En cas d’oubli ou de contestation** — Proposer un rappel ou une correction sourcée. Selon le mode choisi, l’assistant prépare une suggestion privée ou affiche directement un encart vérifié.
+
+Premier prototype prévu avec un PDF, notamment exporté depuis Canva. L’orateur peut régler séparément le passage des diapositives, les rappels et les corrections, ou activer le mode tout automatique.
+
+Le moteur de session assure le suivi en direct. Une intégration MCP est envisagée pour relier ChatGPT, Codex et Claude Code à la préparation et au pilotage en direct.
+
+- [Cadrage produit et plan du prototype](docs/cadrage.md)
+- [Licence MIT](LICENSE)
