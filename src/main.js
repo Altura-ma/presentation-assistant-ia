@@ -7,6 +7,29 @@ import { canvaDesignUrl } from './canva-link.js';
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 const el = (id) => document.getElementById(id);
 const projection = new URLSearchParams(location.search).has('projection');
+async function canvaRequest(action, data) {
+  const status = el('canva-status');
+  status.textContent = 'Opération Canva en cours…';
+  try {
+    const response = await fetch('/api/canva', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, ...data }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    status.textContent = result.observedMs !== undefined
+      ? `Modification visible après ${result.observedMs} ms.`
+      : 'Copie connectée et projection ouverte.';
+    if (result.copyUrl) {
+      const link = document.createElement('a');
+      link.href = result.copyUrl;
+      link.textContent = ' Ouvrir la copie';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      status.append(link);
+    }
+  } catch (error) { status.textContent = error.message; }
+}
 el('canva-link').onsubmit = (event) => {
   event.preventDefault();
   const url = canvaDesignUrl(el('canva-url').value);
@@ -14,8 +37,11 @@ el('canva-link').onsubmit = (event) => {
     el('canva-status').textContent = 'Lien de design Canva invalide. Copie le lien depuis Canva.';
     return;
   }
-  window.open(url, '_blank', 'noopener,noreferrer');
-  el('canva-status').textContent = 'Design ouvert dans Canva. Connecte-toi si nécessaire et lance Présenter.';
+  canvaRequest('connect', { url });
+};
+el('canva-replace').onsubmit = (event) => {
+  event.preventDefault();
+  canvaRequest('replace', { before: el('canva-before').value, after: el('canva-after').value });
 };
 if (projection) document.body.classList.add('projection');
 const channel = new BroadcastChannel('presentation-assistant');
