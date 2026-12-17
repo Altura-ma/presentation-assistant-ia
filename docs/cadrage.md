@@ -1,6 +1,6 @@
 # Cadrage produit
 
-**Statut** — Cadrage produit terminé. Premier prototype automatisé à construire. Les critères chiffrés restent à éprouver en répétition.
+**Statut** — Cadrage produit terminé. Premier remplacement automatisé vérifié en mode Présenter. Les critères chiffrés restent à éprouver en répétition.
 
 ## Problème
 
@@ -11,7 +11,8 @@ En présentant, l’orateur doit maintenir le fil de son discours, piloter les d
 ## Validation Canva
 
 - **Observé le 17 décembre 2026** — Pendant une présentation Canva, une autre personne a modifié le même document. L’orateur a vu la modification apparaître dans la vue de présentation ouverte. Ce test valide la propagation d’une modification collaborative dans la configuration essayée.
-- **Premier jalon technique** — Rejouer le test sur une copie et remplacer un champ texte ciblé par une commande logicielle. Vérifier la mise à jour dans la vue de présentation déjà ouverte et l’annulation de la modification. Canva documente l’édition de texte dans son éditeur. [API d’édition Canva](https://www.canva.dev/docs/apps/design-editing/)
+- **Vérifié par commande le 17 décembre 2026** — Une commande a piloté le remplacement ciblé dans l’éditeur Canva d’une copie. Le remplacement et son inverse sont apparus sur la page 5 déjà projetée. [Résultat et commande](prototype-canva.md)
+- **Intégration directe** — Éprouver le même remplacement avec l’API d’édition Canva. [API d’édition Canva](https://www.canva.dev/docs/apps/design-editing/)
 - **Prototype fonctionnel** — Brancher le micro et les sources sur cette commande. Déclencher un remplacement à partir d’un chiffre contesté, en mode assisté puis en mode automatique. Tester ensuite l’ajout d’un point oublié et le passage des diapositives.
 
 ## Hypothèses du premier essai
@@ -78,7 +79,7 @@ Après les répétitions, essayer en conditions réelles et noter si l’orateur
 
 ## Roadmap
 
-1. **Édition projetée** — Remplacer un chiffre dans une copie Canva via une commande logicielle et observer la projection en cours. Tester ensuite l’ajout et l’annulation dans la même configuration.
+1. **Édition projetée** — Remplacement d’un chiffre et retour à la valeur initiale vérifiés sur une copie Canva. L’ajout de texte et l’intégration directe restent à éprouver.
 2. **Direct** — Brancher le micro. Tester le suivi des transitions et les modifications déclenchées par le discours en mode assisté puis automatique. Éprouver pause, reprise manuelle, digressions et perte de transcription.
 3. **Répétition complète** — Valider le parcours en salle, puis rejouer le test en visio avec un participant distant. Décider si les modifications de session doivent aussi être enregistrées dans le support d’origine.
 4. **Intégration et diffusion** — Valider un premier client MCP, puis étendre aux autres. Envisager une bêta publiable après plusieurs usages personnels. Tester l’intérêt pour une offre hébergée si des utilisateurs veulent s’en servir régulièrement.
