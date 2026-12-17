@@ -8,7 +8,7 @@ En présentant, l’orateur doit maintenir le fil de son discours, piloter les d
 
 ## Hypothèses du premier essai
 
-- Une présentation en français, en salle, avec un orateur et un micro principal.
+- Premier essai en salle, contexte d’usage principal. Hypothèse de test : une présentation en français, un orateur et un micro principal. La validation en visioconférence reprend le même support et le même déroulé.
 - Un lecteur de PDF dédié permet de tester le suivi avec un PDF existant ou un export Canva, PowerPoint ou Google Slides. Canva est la priorité pour l’intégration native à étudier, surtout si les animations ou vidéos comptent. Canva documente déjà l’export PDF via son API. [Documentation Canva](https://www.canva.dev/docs/apps/rest-apis/reference/exports/create-design-export-job/)
 - La transcription et les décisions de session tournent pendant la présentation. Le choix du moteur de transcription et du traitement local ou distant dépendra de la latence et des contraintes de confidentialité du premier usage.
 
@@ -35,7 +35,15 @@ Le mode tout automatique active les trois réglages automatiques sur choix expli
 | Afficher un ajout ou une correction en direct | L’encart s’affiche après validation ou selon les conditions du mode automatique. L’orateur peut le retirer immédiatement. Le fichier importé sert de référence pour toute la session. |
 | Continuer après incident | En cas de perte du micro, du réseau ou de la transcription, les commandes manuelles restent utilisables. La reprise de l’automatisation se fait sur action de l’orateur. |
 
-Pour l’essai, garder la transcription en mémoire pendant la session. En salle, tester d’abord la reprise par l’orateur d’une question mal captée. Le passage de diapositives doit rester possible en partageant uniquement la sortie destinée au public.
+Pour l’essai, garder la transcription en mémoire pendant la session.
+
+## Validation en salle et en visioconférence
+
+| Contexte | Parcours à vérifier |
+| --- | --- |
+| En salle · premier essai | Projeter la sortie publique, suivre le micro de l’orateur et rejouer une question du public. Si le micro capte mal la question, tester la reformulation orale par l’orateur ou le déclenchement manuel. |
+| En visio · deuxième essai | Partager la fenêtre publique et suivre le micro de l’orateur. Depuis un deuxième appareil connecté à l’appel, vérifier que les transitions et encarts publics sont visibles et que les suggestions privées restent sur l’écran de l’orateur. |
+| Questions à distance | Tester la captation du son des participants dans l’outil de visio retenu. Si elle est indisponible, vérifier qu’une reformulation orale ou un déclenchement manuel permet de lancer la vérification d’un chiffre. |
 
 ## Architecture à éprouver
 
@@ -64,5 +72,5 @@ Après les répétitions, essayer en conditions réelles et noter si l’orateur
 
 1. **Répétition annotée** — Choisir un vrai support, relever les repères oraux et tester l’alignement sur un enregistrement de répétition.
 2. **Direct** — Brancher le micro et le lecteur. Éprouver pause, reprise manuelle, digressions et perte de transcription.
-3. **Assistance éditoriale** — Tester les rappels et encarts sourcés en mode assisté, puis activer le mode tout automatique en répétition. Évaluer les modifications persistantes et la faisabilité du pilotage Canva natif.
+3. **Assistance éditoriale** — Tester les rappels et encarts sourcés en mode assisté, puis activer le mode tout automatique en répétition. Valider le parcours en salle, puis rejouer le test en visio avec un participant distant. Évaluer les modifications persistantes et la faisabilité du pilotage Canva natif.
 4. **Intégration et diffusion** — Valider un premier client MCP, puis étendre aux autres. Envisager une bêta publiable après plusieurs usages personnels. Tester l’intérêt pour une offre hébergée si des utilisateurs veulent s’en servir régulièrement.

@@ -10,7 +10,7 @@ Assistant qui suit une présentation à l’oral, change les diapositives au ryt
 2. **Pendant** — Suivre le discours, avancer au bon moment et laisser l’orateur reprendre la main à tout instant.
 3. **En cas d’oubli ou de contestation** — Proposer un rappel ou une correction sourcée. Selon le mode choisi, l’assistant prépare une suggestion privée ou affiche directement un encart vérifié.
 
-Premier prototype prévu avec un PDF, notamment exporté depuis Canva. L’orateur peut régler séparément le passage des diapositives, les rappels et les corrections, ou activer le mode tout automatique.
+Premier prototype prévu avec un PDF, notamment exporté depuis Canva. Le premier essai se fera en salle, suivi d’un essai en visioconférence. L’orateur peut régler séparément le passage des diapositives, les rappels et les corrections, ou activer le mode tout automatique.
 
 Le moteur de session assure le suivi en direct. Une intégration MCP est envisagée pour relier ChatGPT, Codex et Claude Code à la préparation et au pilotage en direct.
 
