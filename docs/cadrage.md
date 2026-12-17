@@ -1,6 +1,6 @@
 # Cadrage produit
 
-**Statut** — Cadrage du prototype. Les critères chiffrés restent à éprouver en répétition.
+**Statut** — Cadrage produit terminé. Premier prototype automatisé à construire. Les critères chiffrés restent à éprouver en répétition.
 
 ## Problème
 
@@ -8,11 +8,16 @@ En présentant, l’orateur doit maintenir le fil de son discours, piloter les d
 
 **Fonction centrale** — Le contenu de la diapositive projetée change pendant le direct. Exemple : la source confirme 12 %, l’assistant remplace 18 % par 12 % dans la zone de texte visible du public. Il peut aussi ajouter un point oublié dans la diapositive. L’enregistrement dans le fichier Canva d’origine reste à décider séparément.
 
+## Validation Canva
+
+- **Observé le 17 décembre 2026** — Pendant une présentation Canva, une autre personne a modifié le même document. L’orateur a vu la modification apparaître dans la vue de présentation ouverte. Ce test valide la propagation d’une modification collaborative dans la configuration essayée.
+- **Premier jalon technique** — Rejouer le test sur une copie et remplacer un champ texte ciblé par une commande logicielle. Vérifier la mise à jour dans la vue de présentation déjà ouverte et l’annulation de la modification. Canva documente l’édition de texte dans son éditeur. [API d’édition Canva](https://www.canva.dev/docs/apps/design-editing/)
+- **Prototype fonctionnel** — Brancher le micro et les sources sur cette commande. Déclencher un remplacement à partir d’un chiffre contesté, en mode assisté puis en mode automatique. Tester ensuite l’ajout d’un point oublié et le passage des diapositives.
+
 ## Hypothèses du premier essai
 
 - Premier essai en salle, contexte d’usage principal. Hypothèse de test : une présentation en français, un orateur et un micro principal. La validation en visioconférence reprend le même support et le même déroulé.
-- Reprendre quelques diapositives Canva dans une présentation à zones de texte éditables. Un PDF existant ou exporté peut servir de référence visuelle pendant la préparation. Tester d’abord le remplacement d’un chiffre et l’insertion d’un point dans la mise en page.
-- Éprouver le parcours Canva natif en parallèle du premier prototype. Canva documente la modification des éléments de texte dans son éditeur. Le test doit établir si une modification se répercute sur la vue de présentation déjà projetée, sans relancer le diaporama. [API d’édition Canva](https://www.canva.dev/docs/apps/design-editing/)
+- Priorité à une copie Canva avec quelques champs de texte identifiables pour le test d’édition. Si l’écriture logicielle pendant la projection bloque, évaluer une présentation éditable dans l’assistant en conservant le même scénario d’essai.
 - La transcription et les décisions de session tournent pendant la présentation. Le choix du moteur de transcription et du traitement local ou distant dépendra de la latence et des contraintes de confidentialité du premier usage.
 
 ## Autonomie par fonction
@@ -29,7 +34,7 @@ Le mode tout automatique active les trois réglages automatiques sur choix expli
 
 | Capacité | Critère d’acceptation |
 | --- | --- |
-| Préparer une session | L’orateur sélectionne une présentation éditable, fournit un déroulé et associe les éléments modifiables aux sources utiles. Les diapositives retenues contiennent au moins un chiffre remplaçable et une zone pour ajouter un point. |
+| Préparer une session | L’orateur sélectionne une copie de sa présentation Canva, fournit un déroulé et associe les éléments modifiables aux sources utiles. Les diapositives retenues contiennent au moins un chiffre remplaçable et une zone pour ajouter un point. |
 | Suivre le discours | Le micro alimente la transcription. Le moteur propose ou applique une avance d’une seule diapositive selon le mode et la clarté de la transition. Une simple mention, une digression ou un extrait ambigu laisse la diapositive en place. |
 | Régler l’autonomie | L’orateur peut activer le mode tout automatique ou changer chaque réglage séparément, y compris pendant une session. Désactiver une fonction annule ses propositions en attente. |
 | Reprendre la main | L’orateur peut suspendre l’automatisation, avancer ou revenir immédiatement. Un changement manuel annule les transitions déjà proposées et le moteur se recale sur la diapositive réellement affichée. |
@@ -73,7 +78,7 @@ Après les répétitions, essayer en conditions réelles et noter si l’orateur
 
 ## Roadmap
 
-1. **Édition projetée** — Reprendre quelques diapositives Canva. Vérifier qu’un chiffre se remplace à l’écran, qu’un point s’ajoute et que l’orateur peut annuler. Tester séparément la propagation des modifications dans le mode Présenter de Canva.
+1. **Édition projetée** — Remplacer un chiffre dans une copie Canva via une commande logicielle et observer la projection en cours. Tester ensuite l’ajout et l’annulation dans la même configuration.
 2. **Direct** — Brancher le micro. Tester le suivi des transitions et les modifications déclenchées par le discours en mode assisté puis automatique. Éprouver pause, reprise manuelle, digressions et perte de transcription.
 3. **Répétition complète** — Valider le parcours en salle, puis rejouer le test en visio avec un participant distant. Décider si les modifications de session doivent aussi être enregistrées dans le support d’origine.
 4. **Intégration et diffusion** — Valider un premier client MCP, puis étendre aux autres. Envisager une bêta publiable après plusieurs usages personnels. Tester l’intérêt pour une offre hébergée si des utilisateurs veulent s’en servir régulièrement.
