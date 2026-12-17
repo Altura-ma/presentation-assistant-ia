@@ -2,10 +2,21 @@ import './style.css';
 import * as pdfjs from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { navigationCommand, matchesNextSlide } from './navigation.js';
+import { canvaDesignUrl } from './canva-link.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 const el = (id) => document.getElementById(id);
 const projection = new URLSearchParams(location.search).has('projection');
+el('canva-link').onsubmit = (event) => {
+  event.preventDefault();
+  const url = canvaDesignUrl(el('canva-url').value);
+  if (!url) {
+    el('canva-status').textContent = 'Lien de design Canva invalide. Copie le lien depuis Canva.';
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+  el('canva-status').textContent = 'Design ouvert dans Canva. Connecte-toi si nécessaire et lance Présenter.';
+};
 if (projection) document.body.classList.add('projection');
 const channel = new BroadcastChannel('presentation-assistant');
 let documentPdf;
